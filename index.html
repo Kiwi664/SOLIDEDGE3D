@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Solidedge 3D – Zahlung & Kontakt</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #111;
+      color: #eee;
+      text-align: center;
+      padding: 2rem;
+    }
+    .logo {
+      width: 180px;
+      margin-bottom: 1rem;
+    }
+    .section {
+      margin: 2rem auto;
+      max-width: 700px;
+      background: #222;
+      padding: 2rem;
+      border-radius: 10px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin: 0.5rem 0;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #f90;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <img src="https://copilot.microsoft.com/th/id/BCO.d4cd5eef-d73f-4d0e-8af8-603275e0d120.png" alt="Solidedge 3D Logo" class="logo">
+
+  <div class="section">
+    <h2>Über Solidedge 3D</h2>
+    <p>Kian ist ein professioneller 3D-Druck-Spezialist für Geschäftskunden. Er fertigt präzise, funktionale Prototypen und technische Einzelstücke – mit Fokus auf Qualität, Geschwindigkeit und Präsentationsreife. Solidedge 3D steht für modulare Lösungen, klare Kommunikation und stilvolle Umsetzung.</p>
+    <img src="https://images.unsplash.com/photo-1581091870622-1e7e8e1f3b6b" alt="3D-Druck Beispiel">
+  </div>
+
+  <div class="section">
+    <h2>Zahlung für 3D-Druck</h2>
+    <p>Du kannst hier direkt dein Projekt bezahlen – entweder per PayPal oder auf Rechnung per Email.</p>
+    <input type="text" id="projekt" placeholder="Projektname">
+    <input type="number" id="preis" placeholder="Preis (€)">
+    <textarea id="beschreibung" placeholder="Kurzbeschreibung"></textarea>
+    <button onclick="sendeZahlung()">Zahlung senden</button>
+  </div>
+
+  <div class="section">
+    <h2>Kontakt</h2>
+    <p>Fragen zu deinem Projekt? Schreib mir direkt:</p>
+    <input type="text" id="name" placeholder="Dein Name">
+    <input type="email" id="email" placeholder="Deine Email">
+    <textarea id="nachricht" placeholder="Deine Nachricht"></textarea>
+    <button onclick="sendeEmail()">Email senden</button>
+  </div>
+
+  <script>
+    function sendeZahlung() {
+      const projekt = document.getElementById('projekt').value;
+      const preis = document.getElementById('preis').value;
+      const beschreibung = document.getElementById('beschreibung').value;
+      window.location.href = `mailto:info@solidedge3d.com?subject=Zahlung für ${projekt}&body=Projekt: ${projekt}%0APreis: €${preis}%0ABeschreibung: ${beschreibung}`;
+    }
+
+    function sendeEmail() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const nachricht = document.getElementById('nachricht').value;
+      window.location.href = `mailto:info@solidedge3d.com?subject=Kontakt von ${name}&body=Email: ${email}%0ANachricht: ${nachricht}`;
+    }
+  </script>
+
+</body>
+</html>
